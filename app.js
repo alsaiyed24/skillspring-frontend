@@ -61,13 +61,21 @@ const app = Vue.createApp({
         trim() removes spaces from the beginning
         and end of a string.
     */
-    canCheckout() {
-        return (
-            this.order.name.trim() !== "" &&
-            this.order.phone.trim() !== "" &&
-            this.cart.length > 0
-        );
-    },
+    
+canCheckout() {
+    const name = this.order.name.trim();
+    const phone = this.order.phone.trim();
+
+    // Accept letters and spaces only
+    const validName = /^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name);
+
+    // Accept digits only
+    const validPhone = /^[0-9]+$/.test(phone);
+
+    // Require valid details and at least one lesson
+    return validName && validPhone && this.cart.length > 0;
+},
+
 
     
     /*
