@@ -119,9 +119,11 @@ methods: {
     Returns the full URL of a lesson image
     hosted on the Node.js backend.
 */
+
 imageAddress(lesson) {
-    return "http://localhost:3000/" + lesson.image;
+    return "https://m00881178-skillspring-backend.onrender.com/" + lesson.image;
 },
+
 
     
     /*
@@ -130,8 +132,9 @@ imageAddress(lesson) {
     */
     async fetchData() {
         try {
-            // Address of our Node.js backend
-            const url = "http://localhost:3000/lessons";
+            
+ // Address of our deployed SkillSpring backend
+ const url = "https://m00881178-skillspring-backend.onrender.com/lessons";
 
             // Send a GET request to the backend
             const response = await fetch(url);
@@ -282,7 +285,9 @@ async checkout() {
 
     try {
         // Send the order to the backend
-        const response = await fetch("http://localhost:3000/orders", {
+        
+const response = await fetch("https://m00881178-skillspring-backend.onrender.com/orders", {
+
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
