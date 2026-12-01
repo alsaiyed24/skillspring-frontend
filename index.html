@@ -294,9 +294,15 @@
             v-if="cartItemCount(lesson.id) > 0">
 
             <!-- Display the lesson's icon -->
-            <div class="cart-item-icon">
-                {{ lesson.icon }}
-            </div>
+           
+<div class="cart-item-icon">
+    <img
+        v-bind:src="imageAddress(lesson)"
+        v-bind:alt="lesson.subject + ' lesson illustration'"
+        class="lesson-image"
+    >
+</div>
+
 
             <!-- Display the lesson details -->
             <div class="cart-item-details">
