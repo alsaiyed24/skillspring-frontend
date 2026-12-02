@@ -121,6 +121,31 @@ canCheckout() {
    
 methods: {
 
+async updateLesson(lessonId, updates) {
+    try {
+        const response = await fetch(
+            "https://m00881178-skillspring-backend.onrender.com/lessons/" + lessonId,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(updates)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to update lesson");
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Error updating lesson:", error);
+        throw error;
+    }
+},
+
     
 /*
     WEEK 5 - TASK 5.4
