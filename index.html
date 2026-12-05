@@ -109,7 +109,33 @@
 
                 </div>
 
-                
+
+
+<!-- CHALLENGE - BACKEND SEARCH -->
+<div class="search-controls">
+    <label for="lesson-search">Search lessons:</label>
+
+    <input
+        type="text"
+        id="lesson-search"
+        v-model="searchQuery"
+        placeholder="Search subject, location, price..."
+    >
+
+    <button
+        type="button"
+        v-on:click="searchLessons">
+        Search
+    </button>
+
+    <button
+        type="button"
+        v-on:click="searchQuery = ''; searchLessons()">
+        Clear
+    </button>
+</div>
+
+
 <!-- WEEK 4 - TASK 4.6: Lesson sorting controls -->
 <div class="sort-controls">
 

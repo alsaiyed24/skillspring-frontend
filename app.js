@@ -13,7 +13,11 @@ const app = Vue.createApp({
     // Lessons are now loaded from the Node.js backend
     lessons: [],
 
-    
+
+ // CHALLENGE - BACKEND SEARCH
+ // Stores the text entered in the search box
+ searchQuery: "",
+
     // WEEK 4 - TASK 4.6
     // Determines which lesson property to sort by
     sortType: "price",
@@ -186,6 +190,44 @@ imageAddress(lesson) {
             console.error("Error fetching lessons:", error);
         }
     },
+
+
+/*
+    CHALLENGE - BACKEND SEARCH
+    Searches lessons through the Express API.
+*/
+async searchLessons() {
+    // Remove unnecessary spaces
+    const query = this.searchQuery.trim();
+
+    // If search is empty, display all lessons
+    if (query === "") {
+        await this.fetchData();
+        return;
+    }
+
+    try {
+        // Send the search term to the backend
+        const url =
+            "https://m00881178-skillspring-backend.onrender.com/search?query=" +
+            encodeURIComponent(query);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Failed to search lessons");
+        }
+
+        // Display the matching lessons
+        this.lessons = await response.json();
+
+        console.log("Search results:", this.lessons);
+
+    } catch (error) {
+        console.error("Search error:", error);
+    }
+},
+
 
 
     /*
