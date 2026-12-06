@@ -14,6 +14,15 @@ const app = Vue.createApp({
     lessons: [],
 
 
+// CHALLENGE - TEACHERS
+// Stores teacher records retrieved from MongoDB
+teachers: [],
+
+// Stores the selected teacher's ID
+selectedTeacher: "",
+
+
+
  // CHALLENGE - BACKEND SEARCH
  // Stores the text entered in the search box
  searchQuery: "",
@@ -46,9 +55,15 @@ const app = Vue.createApp({
         Automatically fetch lesson data when
         the Vue application is created.
     */
-    created() {
-        this.fetchData();
-    },
+    
+created() {
+    // Load all lessons when the application starts
+    this.fetchData();
+
+    // Load teachers for the dropdown
+    this.fetchTeachers();
+},
+
 
     computed: {
 
@@ -124,6 +139,70 @@ canCheckout() {
 },
    
 methods: {
+
+
+/*
+    CHALLENGE - TEACHERS
+    Retrieve all teachers from the Express backend.
+*/
+async fetchTeachers() {
+    try {
+        const url =
+            "https://m00881178-skillspring-backend.onrender.com/teachers";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch teachers");
+        }
+
+        // Store teacher records in Vue
+        this.teachers = await response.json();
+
+        console.log("Teachers fetched successfully:", this.teachers);
+
+    } catch (error) {
+        console.error("Error fetching teachers:", error);
+    }
+},
+
+
+
+/*
+    CHALLENGE - TEACHERS
+    Retrieve lessons taught by the selected teacher.
+*/
+async fetchTeacherLessons() {
+
+    // Show all lessons when no teacher is selected
+    if (this.selectedTeacher === "") {
+        await this.fetchData();
+        return;
+    }
+
+    try {
+        const url =
+            "https://m00881178-skillspring-backend.onrender.com/teachers/" +
+            this.selectedTeacher + "/lessons";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch teacher lessons");
+        }
+
+        const result = await response.json();
+
+        // Display only the selected teacher's lessons
+        this.lessons = result.lessons;
+
+        console.log("Teacher lessons:", result.teacherName, this.lessons);
+
+    } catch (error) {
+        console.error("Error fetching teacher lessons:", error);
+    }
+},
+
 
 async updateLesson(lessonId, updates) {
     try {

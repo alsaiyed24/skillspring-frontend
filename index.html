@@ -111,6 +111,31 @@
 
 
 
+
+
+<!-- CHALLENGE - TEACHERS -->
+<div class="teacher-controls">
+
+    <label for="teacher-select">Filter by teacher:</label>
+
+    <select
+        id="teacher-select"
+        v-model="selectedTeacher"
+        v-on:change="fetchTeacherLessons()"
+    >
+        <option value="">All Teachers</option>
+
+        <option
+            v-for="teacher in teachers"
+            v-bind:key="teacher.teacherId"
+            v-bind:value="teacher.teacherId"
+        >
+            {{ teacher.firstName }} {{ teacher.lastName }}
+        </option>
+    </select>
+
+</div>
+
 <!-- CHALLENGE - BACKEND SEARCH -->
 <div class="search-controls">
     <label for="lesson-search">Search lessons:</label>
