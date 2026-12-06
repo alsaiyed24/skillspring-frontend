@@ -461,6 +461,12 @@ const response = await fetch("https://m00881178-skillspring-backend.onrender.com
         // Empty the shopping cart
         this.cart = [];
 
+
+// Refresh lessons after the backend confirms the order
+// This retrieves the latest availability from MongoDB
+await this.fetchData();
+
+
         // Clear the customer information
         this.order.name = "";
         this.order.phone = "";
